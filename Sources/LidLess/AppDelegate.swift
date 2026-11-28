@@ -103,6 +103,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
                                 batteryPercent: battery.percent, onAC: battery.onAC,
                                 thermalCritical: ProcessInfo.processInfo.thermalState == .critical)
         } catch { reportPowerError(error) }
+        if DisplaySleep.shouldRequest(from: previous, to: controller.state) {
+            DisplaySleep.request()
+        }
         if previous == .idle, case .armed = controller.state, model.soundEnabled {
             NSSound(named: "Tink")?.play()
         }
