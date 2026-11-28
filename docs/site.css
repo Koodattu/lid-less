@@ -20,10 +20,23 @@ nav,footer { gap: 1.4rem; font-size: .95rem; }
 .brand img { width: 2.25rem; }
 h1 { font-size: clamp(2.3rem,5.6vw,4.05rem); line-height: 1.05; letter-spacing: -.028em; text-wrap: balance; }
 h2 { font-size: clamp(1.45rem,3vw,1.9rem); line-height: 1.2; letter-spacing: -.03em; }
-.home { padding-block: clamp(2.3rem,5vw,4rem); }
-.home h1 { max-width: 22ch; }
-.intro { max-width: 57ch; font-size: 1.17rem; margin-top: 1.05rem; }
-.install { margin-block: 1.4rem 2.8rem; }
+.front { background: #faf8f2; color: #261e1b; }
+.front .site-head,.front footer,.home { width: min(92%,78rem); }
+.front .site-head { border-bottom-color: #887a70; }
+.front .brand { font: bold 1.65rem/1 Georgia,serif; letter-spacing: -.045em; }
+.home { padding-bottom: 4rem; }
+.cover { display: grid; grid-template-columns: 1.38fr 1fr; gap: clamp(1.6rem,4.4vw,4.8rem); align-items: center; padding-block: clamp(1.5rem,3.5vw,3.5rem); }
+.coat { width: 100%; height: auto; aspect-ratio: 1.24; object-fit: cover; object-position: 45% center; display: block; }
+.cover h1 { max-width: 10ch; font: normal clamp(3.25rem,6.2vw,6rem)/.97 Georgia,serif; letter-spacing: -.055em; color: #872d20; }
+.answer { font: italic clamp(1.4rem,2.2vw,2rem)/1.18 Georgia,serif; margin-top: .7rem; max-width: 23ch; }
+.intro { max-width: 40ch; margin-top: 1.4rem; }
+.install { margin-top: 1.25rem; }
+.front .download { background: #29221e; }
+.front .download:hover { background: #802b1d; }
+.home > .setup,.home > .hardware,.home > .stories { max-width: 56rem; margin-inline: auto; }
+.home > .setup { border-top: 1px solid var(--line); padding-top: 2.5rem; }
+.front h2,article h1 { font-family: Georgia,serif; font-weight: 500; }
+
 .download { display: inline-block; background: var(--green); color: white; padding: .65rem 1.1rem; border-radius: .32rem; font-weight: 650; text-decoration: none; }
 .download:hover { background: #0d4637; }
 .install p,figcaption { color: var(--quiet); font-size: .93rem; margin-top: .5rem; }
@@ -55,4 +68,12 @@ footer { border-top: 1px solid var(--line); padding-block: 1rem; flex-wrap: wrap
   .setup { grid-template-columns: 1fr; }
   .setup figure { width: min(100%,15rem); margin-inline: auto; }
   .feature { align-items: start; }
+}
+
+@media (max-width: 760px) {
+  .cover { grid-template-columns: 1fr; gap: 1.15rem; padding-top: .95rem; padding-bottom: 2rem; }
+  .coat { aspect-ratio: 1.75; }
+  .cover h1 { max-width: none; font-size: clamp(2.7rem,9.4vw,4.4rem); }
+  .answer { max-width: none; margin-top: .4rem; }
+  .intro { margin-top: 1rem; }
 }
