@@ -1,14 +1,14 @@
-# Lid Less
+# Lid Less — Keep your MacBook awake with the lid closed
 
-Keep working with your MacBook closed. A small native menu-bar app with no `sudo`, no privileged sleep helper, and no subscription.
+Lid Less is a free, open-source macOS menu bar app for Apple Silicon MacBooks. Start a timed session to keep a download, a build, or a local OpenAI Codex or Claude Code task running after you close the lid. You can use it on battery without an external monitor or `sudo`.
 
-**[Download the latest release](https://github.com/Koodattu/lid-less/releases/latest)** · Apple Silicon · macOS 14+
+**[Download Lid Less for Mac](https://github.com/Koodattu/lid-less/releases/latest)** · [Website and FAQ](https://koodattu.github.io/lid-less/) · macOS 14 or later · Apache 2.0
 
 <img src="docs/images/session.png" width="356" alt="Lid Less session controls" /> <img src="docs/images/preferences.png" width="356" alt="Lid Less preferences" />
 
 *Native interface preview with simulated session and battery values.*
 
-## Close with confidence
+## How to keep your MacBook awake with the lid closed
 
 1. Unzip the download and move **Lid Less.app** to Applications.
 2. Open the menu-bar icon, pick **30 min**, **1 hr**, **2 hr**, or **8 hr**, then choose **Arm for Next Close**.
@@ -19,6 +19,10 @@ When the lid closes and the session starts, Lid Less asks macOS to turn off the 
 Reopen to end the session. **Cancel Arming**, **End Session**, and quitting restore normal lid handling. A live countdown shows the remaining time. Sessions stop at the chosen battery floor while unplugged or at critical temperature. Screen-lock settings stay unchanged.
 
 The popover uses native macOS controls and material, a high-contrast primary action, and respects accessibility settings. Preferences include **Launch at Login**, Option-close, a confirmation sound, and a battery cutoff from 10–50% (default 15%). Startup always leaves normal sleep enabled. The default session limit remains eight hours.
+
+## Running local coding agents
+
+When Codex CLI or Claude Code runs tests in a checkout on your Mac, those processes need the Mac to stay awake. Start your task, choose a session long enough for the run, then arm and close. Agent approval prompts still need your input. [Try the one-minute lid-close test](https://koodattu.github.io/lid-less/guides/keep-coding-agents-running.html) before leaving a long job on your desk.
 
 ## Updates
 
