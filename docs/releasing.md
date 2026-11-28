@@ -21,7 +21,7 @@ Apple Developer ID signing/notarization is a separate step. Without an available
 ## Publish
 
 1. Bump `CFBundleShortVersionString` and increment `CFBundleVersion` in `Resources/Info.plist`.
-2. Add concise HTML release notes at `docs/releases/<version>.html`.
+2. Add concise HTML release notes at `docs/releases/<version>.html`, and update the issue number (`No. <version>`) in the top bar of `docs/index.html`.
 3. Run `swift test`, the native UI review, and the isolated updater tests below. Complete relevant hardware tests from [technical notes](technical-notes.md#verification).
 4. On Apple Silicon, run:
 

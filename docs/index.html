@@ -6,6 +6,7 @@
   <title>Keep your MacBook awake with the lid closed | Lid Less</title>
   <meta name="description" content="Keep downloads, builds, and local Codex or Claude Code sessions running with your MacBook closed. Free, open-source menu bar app for Apple Silicon and macOS 14+.">
   <link rel="canonical" href="https://koodattu.github.io/lid-less/">
+  <meta name="theme-color" content="#f3ede3">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Lid Less — Keep your MacBook awake with the lid closed">
   <meta property="og:description" content="A free macOS menu bar app for downloads, builds, and local coding agents. Choose a time limit and close the lid.">
@@ -15,55 +16,283 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="images/lid-less-icon.png">
   <link rel="stylesheet" href="site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="site.js" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lid Less","url":"https://koodattu.github.io/lid-less/","operatingSystem":"macOS 14 or later","applicationCategory":"UtilitiesApplication","processorRequirements":"Apple Silicon","downloadUrl":"https://github.com/Koodattu/lid-less/releases/latest","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
   </script>
 </head>
-<body class="front">
+<body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-head">
-    <a class="brand" href="./"><img src="images/lid-less-icon.png" width="36" height="36" alt="">Lid Less</a>
-    <nav aria-label="Main"><a href="#stories">Articles</a><a href="https://github.com/Koodattu/lid-less">GitHub</a></nav>
+
+  <header class="bar">
+    <p class="bar-issue"><span>No. 0.2.3</span><span>The closed-lid issue</span><span>Free</span></p>
+    <nav aria-label="Main">
+      <a class="opt" href="#close">The close</a>
+      <a href="#install">Install</a>
+      <a class="opt" href="#notes">Notes</a>
+      <a href="https://github.com/Koodattu/lid-less">GitHub</a>
+    </nav>
   </header>
-  <main id="main" class="home">
+
+  <main id="main">
+
     <section class="cover" aria-labelledby="cover-title">
-      <img class="coat" src="images/street-style.jpg" width="1536" height="1024" fetchpriority="high" alt="A person in a vermilion coat carrying a closed silver laptop like a clutch at a crosswalk">
+      <p class="masthead" aria-hidden="true">Lid Less</p>
+
       <div class="cover-copy">
-        <h1 id="cover-title">What’s in the clutch?</h1>
-        <p class="answer">Three coding agents and a failing test.</p>
-        <p class="intro">Lid Less keeps your MacBook awake with the lid closed. Give a local Codex run, a Claude Code session, or a download up to eight hours on your desk.</p>
-        <div class="install">
-          <a class="download" href="https://github.com/Koodattu/lid-less/releases/latest">Get Lid Less on GitHub</a>
-          <p>Free for Apple Silicon Macs · macOS 14+</p>
+        <p class="kicker">A menu bar app for Apple Silicon MacBooks</p>
+        <h1 id="cover-title">Keep your MacBook awake with the lid&nbsp;closed.</h1>
+        <p class="cover-dek">Give a download, a build, or a local Codex or Claude Code session up to eight hours on your desk. Pick a time limit, close the lid, walk away. No external monitor, no&nbsp;<code>sudo</code>.</p>
+        <div class="cta">
+          <a class="button" href="https://github.com/Koodattu/lid-less/releases/latest">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m-4.5-4.5L10 13l4.5-4.5M4 17h12"/></svg>
+            Download for Mac
+          </a>
+          <p class="fine">Free and open source<br>macOS 14 or later</p>
+        </div>
+        <ul class="cover-lines" aria-label="In this issue">
+          <li><a href="#close"><span>p.02</span><span>The close, in five frames</span></a></li>
+          <li><a href="#credits"><span>p.03</span><span>What it’s wearing on the menu bar</span></a></li>
+          <li><a href="#care"><span>p.05</span><span>Care instructions, read before a long run</span></a></li>
+          <li><a href="guides/my-thumb-was-a-critical-dependency.html"><span>p.06</span><span>My thumb was a critical dependency</span></a></li>
+        </ul>
+      </div>
+
+      <figure class="cover-photo">
+        <img src="images/street-style.jpg" width="1536" height="1024" fetchpriority="high" alt="A person in a vermilion coat carrying a closed silver laptop like a clutch at a crosswalk">
+        <p class="clutch"><span class="clutch-q">What’s in the clutch?</span> <span class="clutch-a">Three coding agents and a failing test.</span></p>
+        <figcaption>Look 01 · Vermilion wool, brushed aluminium · Contents running</figcaption>
+      </figure>
+    </section>
+
+    <section id="close" class="close" aria-labelledby="close-title">
+      <div class="close-intro">
+        <div class="section-head">
+          <p class="kicker">p.02 · The close</p>
+          <h2 id="close-title" class="section-title">Five frames, <em>one&nbsp;lid.</em></h2>
+        </div>
+        <p>Choose a time limit, arm, close. Scroll to lower the lid and watch the work keep going.</p>
+      </div>
+
+      <div class="close-track">
+        <div class="close-stage">
+          <div class="menubar" aria-hidden="true">
+            <span class="mb-label">Menu bar</span>
+            <span class="mb-lidless" data-state="idle">
+              <svg class="on" data-icon="idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="5" y="5.5" width="14" height="10" rx="1.4"/><path d="M2.5 18.5h19" stroke-linecap="round"/></svg>
+              <svg data-icon="option" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h5.2l7.4 11h5.4M14.5 6.5H21"/></svg>
+              <svg data-icon="armed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.2V12l3.2 2"/></svg>
+              <svg data-icon="active" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 2.5 5 13.6h6l-1.4 7.9 8.8-11.3h-6.1z"/></svg>
+            </span>
+            <span class="mb-battery">82%<svg viewBox="0 0 30 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x=".8" y=".8" width="25" height="12.4" rx="3.4"/><rect x="2.8" y="2.8" width="17" height="8.4" rx="1.6" fill="currentColor" stroke="none"/><path d="M28.3 5v4" stroke-linecap="round" stroke-width="1.6"/></svg></span>
+            <span class="mb-clock">Sat 21:14</span>
+          </div>
+
+          <ol class="frames">
+            <li class="on">
+              <span class="frame-n" aria-hidden="true">01</span>
+              <h3>Choose how long.</h3>
+              <p>Open Lid Less from the menu bar and pick <strong>30&nbsp;min</strong>, <strong>1&nbsp;hr</strong>, <strong>2&nbsp;hr</strong>, or <strong>8&nbsp;hr</strong>. Nothing starts yet. The timer waits for the lid.</p>
+            </li>
+            <li>
+              <span class="frame-n" aria-hidden="true">02</span>
+              <h3>Hold <kbd>⌥</kbd> as you lower&nbsp;it.</h3>
+              <p>On Macs with a readable lid-angle sensor, <strong>⌥</strong> in the menu bar means the gesture is ready. No sensor? Click <strong>Arm for Next Close</strong> instead.</p>
+            </li>
+            <li>
+              <span class="frame-n" aria-hidden="true">03</span>
+              <h3>The clock appears. Let&nbsp;go.</h3>
+              <p>Lid Less is armed while the screen is still open, so the keep-awake request is in place before the lid shuts. You have 60 seconds to close it.</p>
+            </li>
+            <li>
+              <span class="frame-n" aria-hidden="true">04</span>
+              <h3>Closed. Still&nbsp;working.</h3>
+              <p>The bolt marks an active session and your timer starts. If the built-in screen is the only display, Lid Less asks macOS to turn it off. The agents don’t notice.</p>
+            </li>
+            <li>
+              <span class="frame-n" aria-hidden="true">05</span>
+              <h3>Open to&nbsp;end.</h3>
+              <p>Reopening the lid restores normal sleep. So does <strong>End Session</strong>, the timer, your battery floor when unplugged, or a critical temperature.</p>
+            </li>
+          </ol>
+
+          <div class="diagram" aria-hidden="true">
+            <svg viewBox="-40 -140 880 600" preserveAspectRatio="xMidYMax meet">
+              <defs>
+                <radialGradient id="glow" cx="250" cy="410" r="470" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#fff4e6" stop-opacity=".5"/>
+                  <stop offset=".55" stop-color="#ffd9bf" stop-opacity=".12"/>
+                  <stop offset="1" stop-color="#ffd9bf" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="lidAlu" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f4f5f7"/>
+                  <stop offset=".5" stop-color="#c5c8cd"/>
+                  <stop offset="1" stop-color="#8d9197"/>
+                </linearGradient>
+                <linearGradient id="baseAlu" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e9ebee"/>
+                  <stop offset=".35" stop-color="#b9bdc3"/>
+                  <stop offset="1" stop-color="#6f737a"/>
+                </linearGradient>
+              </defs>
+              <g class="ticks" stroke="#ece6db" stroke-opacity=".28"></g>
+              <path class="wedge" fill="url(#glow)" d=""/>
+              <path class="arc" fill="none" stroke="#d0401c" stroke-width="2" d=""/>
+              <ellipse cx="480" cy="446" rx="270" ry="10" fill="#000" opacity=".55"/>
+              <rect x="244" y="410" width="476" height="17" rx="6" fill="url(#baseAlu)"/>
+              <rect x="300" y="427" width="380" height="3" rx="1.5" fill="#55595f"/>
+              <g class="lid" transform="rotate(-28 250 410)">
+                <rect x="246" y="400.5" width="468" height="9.5" rx="4.5" fill="url(#lidAlu)"/>
+                <rect x="262" y="400.5" width="436" height="1.2" fill="#fff" opacity=".7"/>
+              </g>
+              <circle cx="250" cy="410" r="6.5" fill="#9ba0a6" stroke="#55595f"/>
+            </svg>
+            <div class="readout">
+              <span class="readout-deg"><span class="deg">28</span>°</span>
+              <span class="readout-label">Lid angle</span>
+              <span class="readout-status"></span>
+            </div>
+          </div>
+
+          <div class="progress" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+          <div class="log" aria-hidden="true"></div>
         </div>
       </div>
     </section>
-    <section id="how" class="setup">
-      <div>
-        <h2>Using Lid Less</h2>
-        <ol>
-          <li>On the release page, download the Mac app ZIP under <strong>Assets</strong>. Unzip it, drag <strong>Lid Less</strong> to Applications, then open it. If macOS blocks the first launch, see the <a href="https://github.com/Koodattu/lid-less#updates">signing notes</a>.</li>
-          <li>Pick a time limit from the menu bar. Click <strong>Arm for Next Close</strong>. The clock means you have 60 seconds to close the lid.</li>
-          <li>Close the lid and leave the Mac on a ventilated desk. The timer starts now. A low battery or critical temperature can end the session early.</li>
-        </ol>
-        <p>On Macs with a readable lid-angle sensor, you can also hold <kbd>Option</kbd> as you lower the lid. Release it when the clock appears.</p>
+
+    <section id="credits" class="credits" aria-labelledby="credits-title">
+      <figure class="look">
+        <div class="look-field">
+          <div class="look-crop"><img loading="lazy" src="images/session.png" width="712" height="1144" alt="The Lid Less popover: Close with confidence, a session limit of 2 hr selected, and the Arm for Next Close button"></div>
+        </div>
+        <figcaption>Look 02 · The popover, shown with simulated values</figcaption>
+      </figure>
+      <div class="credits-copy">
+        <p class="kicker">p.03 · Credits</p>
+        <h2 id="credits-title" class="section-title">On the menu&nbsp;bar.</h2>
+        <p>Native macOS controls and material, one high-contrast button, and a countdown while the session runs. It respects your accessibility settings and stays out of the way otherwise.</p>
+        <dl class="credit-list">
+          <div><dt>Session limit</dt><dd>30&nbsp;min, 1&nbsp;hr, 2&nbsp;hr, or 8&nbsp;hr, with a live countdown</dd></div>
+          <div><dt>Option-close</dt><dd>Hold <kbd>⌥</kbd> while lowering the lid, where the lid-angle sensor is readable</dd></div>
+          <div><dt>Battery floor</dt><dd>10–50% when unplugged; 15% unless you change it</dd></div>
+          <div><dt>Display</dt><dd>Asked to sleep when the built-in screen is the only one online</dd></div>
+          <div><dt>Updates</dt><dd>Signed, via Sparkle, inside the popover. Automatic checks are off by default</dd></div>
+          <div><dt>Preferences</dt><dd>Launch at Login, Option-close, a confirmation sound</dd></div>
+          <div><dt>Optional</dt><dd>A charger and an external monitor. <code>sudo</code> isn’t needed</dd></div>
+          <div><dt>Fits</dt><dd>Apple Silicon MacBooks on macOS 14 or later</dd></div>
+        </dl>
       </div>
-      <figure><img src="images/session.png" width="712" height="1144" alt="Lid Less menu with the two-hour limit selected and Arm for Next Close underneath"><figcaption>Menu bar window with sample settings</figcaption></figure>
     </section>
-    <p class="hardware">A charger and an external monitor are optional. When only the built-in display is online, Lid Less asks macOS to turn it off. The lid override uses an undocumented macOS control, so <a href="guides/keep-coding-agents-running.html#test">try a short session on your Mac</a> before relying on it for a long run.</p>
-    <section id="stories" class="stories">
-      <h2>Articles</h2>
-      <div class="feature">
-        <img loading="lazy" src="images/thumb-grip.jpg" width="1536" height="1024" alt="A thumb wedged between the laptop lid and keyboard">
-        <div><h3><a href="guides/my-thumb-was-a-critical-dependency.html">My thumb was a critical dependency.</a></h3>
-        <p>For everyone who’s ever held a laptop open with one hand and ordered a coffee with the other.</p></div>
+
+    <section id="install" class="install" aria-labelledby="install-title">
+      <div class="install-head">
+        <div class="section-head">
+          <p class="kicker">p.04 · Fitting</p>
+          <h2 id="install-title" class="section-title">Three steps to a closed&nbsp;lid.</h2>
+        </div>
       </div>
-      <ul>
-        <li><a href="guides/keep-coding-agents-running.html">Can I close my MacBook while Codex or Claude Code is running?</a></li>
-        <li><a href="guides/download-with-lid-closed.html">Will my MacBook finish a download if I close the lid?</a></li>
-      </ul>
+      <ol class="steps">
+        <li>
+          <h3>Download</h3>
+          <p>On the release page, download the Mac app ZIP under <strong>Assets</strong>. Unzip it, drag <strong>Lid Less</strong> to Applications, and open it. If macOS blocks the first launch, see the <a href="https://github.com/Koodattu/lid-less#updates">signing notes</a>.</p>
+        </li>
+        <li>
+          <h3>Arm</h3>
+          <p>Pick a time limit from the menu bar and click <strong>Arm for Next Close</strong>, or hold <kbd>⌥</kbd> as you lower the lid. The clock means you have 60 seconds to close.</p>
+        </li>
+        <li>
+          <h3>Close</h3>
+          <p>Leave the Mac on a ventilated desk. The timer starts when the lid shuts. Open it again whenever you want normal sleep back.</p>
+        </li>
+      </ol>
+      <div class="install-foot">
+        <a class="button" href="https://github.com/Koodattu/lid-less/releases/latest">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m-4.5-4.5L10 13l4.5-4.5M4 17h12"/></svg>
+          Get Lid Less on GitHub
+        </a>
+        <p>Then <a href="guides/keep-coding-agents-running.html#test">run the one-minute lid-close test</a> before you trust it with a long job.</p>
+      </div>
     </section>
+
+    <section id="care" class="care" aria-labelledby="care-title">
+      <div class="care-copy">
+        <p class="kicker">p.05 · Care</p>
+        <h2 id="care-title" class="section-title">Care instructions.</h2>
+        <p>Closed-lid operation uses an undocumented macOS control. It’s confirmed on the maintainer’s Apple Silicon Mac; other hardware and macOS versions still need testing. Read the label before a long run.</p>
+      </div>
+      <div class="label">
+        <p class="label-brand">Lid Less</p>
+        <p class="label-sub">100% open source · Apache 2.0</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 9.5h13l-1 10.5h-11z"/><path d="M9 9.5V8a3 3 0 0 1 6 0v1.5"/><path d="M3 4l18 18M21 4 3 22"/></svg><span>Use on a ventilated desk. Do not close inside a bag.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7.5" width="16.5" height="9" rx="2"/><path d="M21.5 10.5v3"/><rect x="4.5" y="9.5" width="3" height="5" rx=".6" fill="currentColor" stroke="none"/></svg><span>Ends at your battery floor when unplugged.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 18h19l-1.6-6.2A3.2 3.2 0 0 0 16.8 9.4H8.2z"/><path d="M8.2 9.4V7.2h9"/><circle cx="9.5" cy="14.4" r=".9" fill="currentColor"/><circle cx="12.5" cy="14.4" r=".9" fill="currentColor"/><circle cx="15.5" cy="14.4" r=".9" fill="currentColor"/></svg><span>Ends at a critical temperature.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".5" fill="currentColor"/></svg><span><a href="guides/keep-coding-agents-running.html#test">Test a short session</a> on your Mac first.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/><path d="M3 4l18 16"/></svg><span>Do not mix with other lid-sleep utilities.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M7.5 13.5c1.4-3.4 2.3-3.4 3 0s1.8 3.3 3.2 0 1.8-2.4 2.8-.6"/></svg><span>Ad-hoc signed, not Apple-notarized. See <a href="https://github.com/Koodattu/lid-less#updates">signing notes</a>.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 3.5v4h-4"/></svg><span>If sleep won’t restore: Retry Restore Sleep, the <a href="https://github.com/Koodattu/lid-less/blob/main/docs/technical-notes.md#recovery">recovery notes</a>, or restart.</span></li>
+        </ul>
+        <p class="label-foot">Made in the open · Inspect before wear</p>
+      </div>
+    </section>
+
+    <section id="notes" class="notes" aria-labelledby="notes-title">
+      <div class="section-head">
+        <p class="kicker">Contents</p>
+        <h2 id="notes-title" class="section-title">In this issue.</h2>
+      </div>
+      <ol class="toc">
+        <li>
+          <a href="guides/my-thumb-was-a-critical-dependency.html">
+            <span class="toc-n">06</span>
+            <span>
+              <span class="kicker">Feature</span>
+              <span class="toc-title">My thumb was a critical dependency.</span>
+              <span class="toc-dek">For everyone who’s ever held a laptop open with one hand and ordered a coffee with the other.</span>
+            </span>
+            <img loading="lazy" src="images/thumb-grip.jpg" width="1536" height="1024" alt="">
+          </a>
+        </li>
+        <li>
+          <a href="guides/keep-coding-agents-running.html">
+            <span class="toc-n">12</span>
+            <span>
+              <span class="kicker">Field test</span>
+              <span class="toc-title">Can I close my MacBook while Codex or Claude Code is running?</span>
+              <span class="toc-dek">A one-minute Terminal check before you leave a local coding session running with the lid closed.</span>
+            </span>
+            <span class="toc-aside">With a Terminal one-liner</span>
+          </a>
+        </li>
+        <li>
+          <a href="guides/download-with-lid-closed.html">
+            <span class="toc-n">16</span>
+            <span>
+              <span class="kicker">Field test</span>
+              <span class="toc-title">Will my MacBook finish a download if I close the lid?</span>
+              <span class="toc-dek">Your browser says 18 minutes remaining. How to give it time, and how to check it kept going.</span>
+            </span>
+            <span class="toc-aside">For slow connections</span>
+          </a>
+        </li>
+      </ol>
+    </section>
+
   </main>
-  <footer><a href="https://github.com/Koodattu/lid-less/issues">Report a problem</a><a href="https://github.com/Koodattu/lid-less/blob/main/LICENSE">Apache 2.0 license</a></footer>
+
+  <footer class="colophon">
+    <p class="colophon-mark">Lid Less</p>
+    <div class="colophon-grid">
+      <p>A free, open-source menu bar app for Apple Silicon MacBooks. Inspired by <a href="https://clamshell.dev/">Clamshell</a> and independently implemented with Apple’s IOKit APIs. Updates by <a href="https://sparkle-project.org/">Sparkle</a>. Campaign images are AI-generated.</p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/Koodattu/lid-less">GitHub</a>
+        <a href="https://github.com/Koodattu/lid-less/issues">Report a problem</a>
+        <a href="https://github.com/Koodattu/lid-less/blob/main/docs/technical-notes.md">Technical notes</a>
+        <a href="https://github.com/Koodattu/lid-less/blob/main/LICENSE">Apache 2.0</a>
+      </nav>
+    </div>
+    <div class="colophon-base"><span>The closed-lid issue</span><span>Set in Didot &amp; SF Mono</span></div>
+  </footer>
 </body>
 </html>
