@@ -10,9 +10,9 @@
   <meta property="og:title" content="Lid Less — Keep your MacBook awake with the lid closed">
   <meta property="og:description" content="A free macOS menu bar app for downloads, builds, and local coding agents. Choose a time limit and close the lid.">
   <meta property="og:url" content="https://koodattu.github.io/lid-less/">
-  <meta property="og:image" content="https://koodattu.github.io/lid-less/images/share.png">
-  <meta property="og:image:alt" content="What’s in the clutch? Three coding agents and a failing test.">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://koodattu.github.io/lid-less/images/lid-less-icon.png">
+  <meta property="og:image:alt" content="Lid Less app icon">
+  <meta name="twitter:card" content="summary">
   <link rel="icon" href="images/lid-less-icon.png">
   <link rel="stylesheet" href="site.css">
   <script type="application/ld+json">
@@ -21,53 +21,43 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap bar">
-    <a class="brand" href="./" aria-label="Lid Less home">Lid Less</a>
-    <nav aria-label="Main"><a href="#how">How it works</a><a href="#stories">Field notes</a><a href="https://github.com/Koodattu/lid-less">GitHub</a></nav>
+  <header class="site-head">
+    <a class="brand" href="./"><img src="images/lid-less-icon.png" width="36" height="36" alt="">Lid Less</a>
+    <nav aria-label="Main"><a href="#stories">Articles</a><a href="https://github.com/Koodattu/lid-less">GitHub</a></nav>
   </header>
-  <main id="main">
-    <section class="wrap cover">
-      <div class="intro">
-        <p class="eyebrow">A free Mac utility</p>
-        <h1>You can<br><em>close it.</em></h1>
-        <p class="lede">Keep your MacBook awake with the lid closed while Codex, Claude Code, or that last download keeps working.</p>
-        <a class="button" href="https://github.com/Koodattu/lid-less/releases/latest">Download for Mac</a>
-        <p class="meta">Apple Silicon · macOS 14+ · Open source</p>
-      </div>
-      <figure class="look">
-        <img src="images/street-style.jpg" width="1536" height="1024" fetchpriority="high" alt="A person in a vermilion coat carries a closed silver laptop like a clutch across a crosswalk">
-        <figcaption><b>“What’s in the clutch?”</b> Three coding agents and a failing test.</figcaption>
-      </figure>
-    </section>
-    <section class="wrap journal" id="stories">
-      <h2>Field notes</h2>
-      <div class="reading-list">
-        <a href="guides/my-thumb-was-a-critical-dependency.html"><span>Street style</span><strong>My thumb was a critical dependency.</strong></a>
-        <a href="guides/keep-coding-agents-running.html"><span>Developer guide</span><strong>Can I close my MacBook while Codex or Claude Code is running?</strong></a>
-        <a href="guides/download-with-lid-closed.html"><span>Practical guide</span><strong>Will my MacBook finish a download if I close the lid?</strong></a>
-      </div>
-    </section>
-    <section class="manual" id="how"><div class="wrap manual-inner">
-      <div class="instructions">
-        <h2>How it works</h2>
-        <ol>
-          <li><h3>Choose a time limit.</h3><p>Unzip Lid Less, move it to Applications, and open the menu bar app. Pick 30 minutes, 1 hour, 2 hours, or 8 hours.</p></li>
-          <li><h3>Arm, then close.</h3><p>Click <strong>Arm for Next Close</strong> and close within 60 seconds. On Macs with a readable lid-angle sensor, hold Option while lowering the lid. When the clock appears, you can let go.</p></li>
-          <li><h3>Reopen to end the session.</h3><p>Lid Less also restores normal sleep at the time limit, at your battery cutoff while unplugged, or if your Mac reaches a critical temperature.</p></li>
-        </ol>
-      </div>
-      <figure class="popover"><img src="images/session.png" width="712" height="1144" loading="lazy" alt="Lid Less window showing the two-hour limit and the Arm for Next Close button"><figcaption>Menu bar preview with simulated values</figcaption></figure>
-    </div></section>
-    <section class="rule"><div class="wrap answers">
-      <h2>Before you close the lid</h2>
+  <main id="main" class="home">
+    <h1>Keep your MacBook awake with the lid closed.</h1>
+    <p class="intro">Start a build, a download, or a local Codex or Claude Code run. Give it up to eight hours, close the lid, and leave the Mac on your desk. Reopen it to end the session.</p>
+    <div class="install">
+      <a class="download" href="https://github.com/Koodattu/lid-less/releases/latest">Get Lid Less on GitHub</a>
+      <p>Free for Apple Silicon Macs running macOS 14 or later.</p>
+    </div>
+    <section id="how" class="setup">
       <div>
-        <details open><summary>Can my MacBook keep downloading with the lid closed?</summary><p>Start the download, then arm Lid Less. A timed session asks macOS to keep the computer awake so the download can continue. The download app and its network connection still need to stay available.</p></details>
-        <details><summary>Do I need an external monitor or a charger?</summary><p>You can start a session on battery with just the MacBook. When the built-in screen is the only display online, Lid Less asks macOS to put it to sleep. With an external monitor connected, macOS handles display sleep as usual.</p></details>
-        <details><summary>Will it work on my MacBook?</summary><p>The download requires Apple Silicon and macOS 14 or later. Closed-lid behavior uses an undocumented macOS power control and can vary by Mac and OS version. Try a short session on a ventilated desk before relying on it. <a href="https://github.com/Koodattu/lid-less/blob/main/docs/technical-notes.md">Read the hardware test notes</a>.</p></details>
-        <details><summary>Is Lid Less free?</summary><p>Yes. Lid Less is free and open source under the Apache 2.0 license. The downloads are ad-hoc signed. See the <a href="https://github.com/Koodattu/lid-less#updates">installation and signing notes</a> if macOS prompts you on first launch.</p></details>
+        <h2>Using Lid Less</h2>
+        <ol>
+          <li>On the release page, download the Mac app ZIP under <strong>Assets</strong>. Unzip it, drag <strong>Lid Less</strong> to Applications, then open it. If macOS blocks the first launch, see the <a href="https://github.com/Koodattu/lid-less#updates">signing notes</a>.</li>
+          <li>Pick a time limit from the menu bar. Click <strong>Arm for Next Close</strong>. The clock means you have 60 seconds to close the lid.</li>
+          <li>Close the lid and leave the Mac on a ventilated desk. The timer starts now. A low battery or critical temperature can end the session early.</li>
+        </ol>
+        <p>On Macs with a readable lid-angle sensor, you can also hold <kbd>Option</kbd> as you lower the lid. Release it when the clock appears.</p>
       </div>
-    </div></section>
+      <figure><img src="images/session.png" width="712" height="1144" alt="Lid Less menu with the two-hour limit selected and Arm for Next Close underneath"><figcaption>Menu bar window with sample settings</figcaption></figure>
+    </section>
+    <p class="hardware">A charger and an external monitor are optional. When only the built-in display is online, Lid Less asks macOS to turn it off. The lid override uses an undocumented macOS control, so <a href="guides/keep-coding-agents-running.html#test">try a short session on your Mac</a> before relying on it for a long run.</p>
+    <section id="stories" class="stories">
+      <h2>Articles</h2>
+      <div class="feature">
+        <img loading="lazy" src="images/street-style.jpg" width="1536" height="1024" alt="A closed silver laptop carried like a clutch beneath a red coat">
+        <div><h3><a href="guides/my-thumb-was-a-critical-dependency.html">My thumb was a critical dependency.</a></h3>
+        <p>“What’s in the clutch?”<br>“Three coding agents and a failing test.”</p></div>
+      </div>
+      <ul>
+        <li><a href="guides/keep-coding-agents-running.html">Can I close my MacBook while Codex or Claude Code is running?</a></li>
+        <li><a href="guides/download-with-lid-closed.html">Will my MacBook finish a download if I close the lid?</a></li>
+      </ul>
+    </section>
   </main>
-  <footer class="wrap bar"><a class="brand" href="./">Lid Less</a><nav aria-label="Footer"><a href="https://github.com/Koodattu/lid-less/releases">Releases</a><a href="https://github.com/Koodattu/lid-less/issues">Report an issue</a></nav></footer>
+  <footer><a href="https://github.com/Koodattu/lid-less/issues">Report a problem</a><a href="https://github.com/Koodattu/lid-less/blob/main/LICENSE">Apache 2.0 license</a></footer>
 </body>
 </html>
