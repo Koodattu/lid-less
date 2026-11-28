@@ -24,6 +24,11 @@ The popover uses native macOS controls and material, a high-contrast primary act
 
 When Codex CLI or Claude Code runs tests in a checkout on your Mac, those processes need the Mac to stay awake. Start your task, choose a session long enough for the run, then arm and close. Agent approval prompts still need your input. [Try the one-minute lid-close test](https://koodattu.github.io/lid-less/guides/keep-coding-agents-running.html) before leaving a long job on your desk.
 
+## Field notes
+
+- [My thumb was a critical dependency](https://koodattu.github.io/lid-less/guides/my-thumb-was-a-critical-dependency.html) — the half-open laptop walk and how Option-close works.
+- [Will my MacBook finish a download if I close the lid?](https://koodattu.github.io/lid-less/guides/download-with-lid-closed.html) — a short check before leaving a large transfer running.
+
 ## Updates
 
 Open **Updates** in the popover and choose **Check for Updates**, or enable automatic checks in Preferences. [Sparkle](https://sparkle-project.org/) downloads updates from this repository's GitHub Releases, verifies the signed feed and archive, and handles replacement and relaunch. Checks, download progress, cancellation, and Install & Restart stay inside the popover. Checks do not block arming; downloading and installation wait until your keep-awake session ends. Canceling or finishing an update makes arming available again. Automatic checks are off by default; no system profile is sent.
