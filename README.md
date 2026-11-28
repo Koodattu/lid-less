@@ -12,7 +12,7 @@ Keep working with your MacBook closed. A small native menu-bar app with no `sudo
 
 1. Unzip the download and move **Lid Less.app** to Applications.
 2. Open the menu-bar icon, pick **30 min**, **1 hr**, **2 hr**, or **8 hr**, then choose **Arm for Next Close**.
-3. Close within 60 seconds. On Macs with a readable lid-angle sensor, you can also hold **⌥ Option** while lowering the lid.
+3. Close within 60 seconds. On Macs with a readable lid-angle sensor, you can also hold **⌥ Option** while lowering the lid. The menu bar shows **⌥** when the gesture is ready and a **clock** once the app has armed. You can then release Option and finish closing the lid.
 
 Reopen to end the session. **Cancel Arming**, **End Session**, and quitting restore normal lid handling. A live countdown shows the remaining time. Sessions stop at the chosen battery floor while unplugged or at critical temperature. Screen-lock settings stay unchanged.
 

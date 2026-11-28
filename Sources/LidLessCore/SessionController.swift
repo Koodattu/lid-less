@@ -17,21 +17,31 @@ public final class SessionController {
 
     public private(set) var state: State = .idle
     public private(set) var message = "Normal lid-close sleep"
+    public private(set) var optionCloseReady = false
     public var settings = SessionSettings()
     public private(set) var sessionSettings = SessionSettings()
     private let power: SleepOverride
     private var previousAngle: Double?
     private var gestureReady = true
+    private let gestureAngles = 5.0...70.0
     private var previousAC: Bool?
 
     public init(power: SleepOverride) { self.power = power }
 
+    private func armingError(lidClosed: Bool?, batteryPercent: Int?, onAC: Bool?, thermalCritical: Bool) -> SessionError? {
+        guard lidClosed == false else { return SessionError("Open the lid before arming.") }
+        if thermalCritical { return SessionError("Let your Mac cool down before arming.") }
+        if onAC == false && (batteryPercent ?? 100) <= settings.batteryFloor {
+            return SessionError("Battery is at or below \(settings.batteryFloor)%. Connect power before arming.")
+        }
+        return nil
+    }
+
     public func arm(now: TimeInterval, lidClosed: Bool?, batteryPercent: Int?, onAC: Bool?, thermalCritical: Bool = false) throws {
         guard state == .idle else { return }
-        guard lidClosed == false else { throw SessionError("Open the lid before arming.") }
-        guard !thermalCritical else { throw SessionError("Let your Mac cool down before arming.") }
-        guard !(onAC == false && (batteryPercent ?? 100) <= settings.batteryFloor) else {
-            throw SessionError("Battery is at or below \(settings.batteryFloor)%. Connect power before arming.")
+        optionCloseReady = false
+        if let error = armingError(lidClosed: lidClosed, batteryPercent: batteryPercent, onAC: onAC, thermalCritical: thermalCritical) {
+            throw error
         }
         sessionSettings = settings
         // A failed start can still leave a partially applied override.
@@ -65,11 +75,15 @@ public final class SessionController {
         if !optionHeld { gestureReady = true }
 
         if state == .idle {
+            optionCloseReady = false
+            guard gestureReady, optionHeld, lidClosed == false, let angle else { return }
             // Arm well before the hardware's closed-lid notification can trigger sleep.
-            if gestureReady, optionHeld, lidClosed == false,
-               let angle, let previousAngle, angle <= 70, angle >= 5, previousAngle - angle >= 1 {
+            if let previousAngle, gestureAngles.contains(angle), previousAngle - angle >= 1 {
                 gestureReady = false
                 try arm(now: now, lidClosed: lidClosed, batteryPercent: batteryPercent, onAC: onAC, thermalCritical: thermalCritical)
+            } else if angle > gestureAngles.lowerBound {
+                optionCloseReady = armingError(lidClosed: lidClosed, batteryPercent: batteryPercent, onAC: onAC,
+                                              thermalCritical: thermalCritical) == nil
             }
             return
         }

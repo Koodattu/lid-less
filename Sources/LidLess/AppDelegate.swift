@@ -122,13 +122,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         if model.message != controller.message { model.message = controller.message }
         // Countdown rendering is needed only while the popover is visible.
         if popover.isShown, model.secondsRemaining != seconds { model.secondsRemaining = seconds }
-        let symbol = model.powerError != nil ? "exclamationmark.triangle" : model.symbol
+        let symbol: String
+        let description: String
+        if let error = model.powerError {
+            symbol = "exclamationmark.triangle"
+            description = error
+        } else if controller.optionCloseReady {
+            symbol = "option"
+            description = "Option-close ready — keep holding ⌥ while lowering the lid"
+        } else {
+            symbol = model.symbol
+            description = controller.message
+        }
         if lastStatusSymbol != symbol {
-            statusItem.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "Lid Less: \(phase.rawValue)")
+            statusItem.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
             lastStatusSymbol = symbol
         }
-        statusItem.button?.toolTip = model.powerError ?? controller.message
-        statusItem.button?.setAccessibilityLabel("Lid Less: \(controller.message)")
+        statusItem.button?.toolTip = description
+        statusItem.button?.setAccessibilityLabel("Lid Less: \(description)")
     }
 
     private func toggleSession() {
